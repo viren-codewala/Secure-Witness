@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="SecureWitness offline-first evidence preservation research prototype">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>SecureWitness</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">SW</div>
+    <div><h1>SecureWitness</h1><p>Evidence preservation prototype · v0.1</p></div>
+    <span id="connection" class="pill">Checking…</span>
+  </header>
+
+  <main>
+    <section class="intro card">
+      <p class="eyebrow">RESEARCH PROTOTYPE</p>
+      <h2>Preserve. Verify. Document.</h2>
+      <p>Save a local copy of an evidence file and calculate its SHA-256 fingerprint. This prototype works in your browser; it is not yet a validated forensic or emergency-response system.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Add evidence</h2>
+      <label class="file-picker">
+        <span class="picker-icon">＋</span>
+        <strong>Choose photo or video</strong>
+        <small>Files are stored in this browser on this device.</small>
+        <input id="evidenceFile" type="file" accept="image/*,video/*">
+      </label>
+      <p id="captureStatus" class="status" aria-live="polite">No file selected.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading"><h2>2. Evidence records</h2><span id="recordCount" class="count">0</span></div>
+      <div id="records" class="records"><p class="empty">No evidence has been added yet.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Research tools</h2>
+      <p class="muted">Export a metadata manifest for your experiment log. The original files remain in this browser unless you separately export them.</p>
+      <button id="exportManifest" class="button secondary">Export manifest (JSON)</button>
+      <p id="researchStatus" class="status" aria-live="polite"></p>
+    </section>
+
+    <section class="notice">
+      <strong>Important limitation</strong>
+      <p>Version 0.1 does not encrypt stored files, upload them to a server, prove when a file was originally created, or guarantee recovery if browser data is cleared. Do not use it as your only copy of real-world evidence.</p>
+    </section>
+  </main>
+  <footer>SecureWitness · Independent research prototype</footer>
+  <script src="app.js"></script>
+</body>
+</html>
